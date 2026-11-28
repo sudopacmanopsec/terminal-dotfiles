@@ -8,13 +8,13 @@ local mode_colors = {
     [vis.modes.REPLACE]          = 'fore:#15161e,back:#f7768e,bold',
 }
 
-local mode_names  = {
+local mode_names = {
     [vis.modes.NORMAL]           = 'NORMAL',
-    [vis.modes.OPERATOR_PENDING] = 'NORMAL',
+    [vis.modes.OPERATOR_PENDING] = 'VISUAL',
     [vis.modes.INSERT]           = 'INSERT',
-    [vis.modes.VISUAL]           = 'VISUAL',
-    [vis.modes.VISUAL_LINE]      = 'V-LINE',
-    [vis.modes.REPLACE]          = 'REPLACE',
+    [vis.modes.VISUAL]           = 'V-LINE',
+    [vis.modes.VISUAL_LINE]      = 'REPLACE',
+    [vis.modes.REPLACE]          = '█',
 }
 
 local id_mode     = 500
@@ -35,7 +35,7 @@ end
 vis.events.subscribe(vis.events.WIN_STATUS, function(win)
     sync_styles()
 
-    local mode_label = mode_names[vis.mode] or 'NORMAL'
+    local mode_label = mode_names[vis.mode] or '█'
     local name = win.file.name and win.file.name:match('([^/]+)$') or '[No Name]'
     if win.file.modified then
         name = name .. ' [+]'
@@ -59,7 +59,7 @@ vis.events.subscribe(vis.events.UI_DRAW, function()
     if not win then return end
 
     local row               = win.height - 1
-    local mode_label        = mode_names[vis.mode] or 'NORMAL'
+    local mode_label        = mode_names[vis.mode] or '█'
     local left_end          = #mode_label + 1
 
     local syntax            = win.syntax or 'text'

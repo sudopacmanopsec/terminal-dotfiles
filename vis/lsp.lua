@@ -1,3 +1,12 @@
+do
+    local f = io.open('/tmp/vis-communicate-check', 'w')
+    if f then
+        f:write('vis.communicate = ' .. type(vis.communicate) .. '\\n')
+        f:write('vis.communicate_func = ' .. type(vis.communicate_func) .. '\\n')
+        f:close()
+    end
+end
+
 -- ~/.config/vis/lsp.lua
 
 local ok, lspc = pcall(require, 'plugins/vis-lspc')
@@ -8,8 +17,7 @@ end
 
 lspc.autostart = true
 lspc.highlight_diagnostics = false
-lspc.show_message = 'message'
-lspc.menu_cmd = 'vis-menu -l 10'
+lspc.menu_cmd = 'fzf'
 lspc.confirm_cmd = 'vis-menu'
 lspc.logging = true
 
@@ -28,7 +36,7 @@ end
 
 local clangd_cfg = {
     name = 'clangd',
-    cmd = 'clangd --background-index --header-insertion=never --completion-style=bundled --function-arg-placeholders=0',
+    cmd = 'clangd --background-index --header-insertion=never --completion-style=detailed --function-arg-placeholders=0',
 }
 
 local servers = {

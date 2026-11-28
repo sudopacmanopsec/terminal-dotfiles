@@ -229,7 +229,17 @@ local function lspc_select(choices)
   end
 
   local fullscreen = lspc.menu_cmd == 'fzf'
-  local status, output = util.vis_pipe(menu_input, lspc.menu_cmd, fullscreen)
+    and not (choices[1] and choices[1]:find('\t', 1, true))
+  local menu_cmd = lspc.menu_cmd
+
+  -- Give completion entries a documentation preview.
+  -- Keep the original fzf command for every other picker.
+  if choices[1] and choices[1]:find('\t', 1, true) then
+    menu_cmd = menu_cmd ..
+      [[ --ansi --delimiter='\t' --with-nth=1..2 --tabstop=4 --height=12 --margin=0,20%,0,0 --layout=reverse --border=sharp --border-label='  COMPLETION  ' --border-label-pos=2 --highlight-line --no-info --prompt='(cmd)~ ' --pointer='▌' '--color=bg:-1,fg:#c0caf5,border:#565f89,label:#7dcfff' '--color=fg+:#c0caf5,bg+:#364568,gutter:-1' '--color=hl:#e0af68,hl+:#ff9e64' '--color=prompt:#7aa2f7,pointer:#7dcfff,query:#c0caf5' '--color=info:#bb9af7,marker:#9ece6a,spinner:#bb9af7,scrollbar:#565f89']]
+  end
+
+  local status, output = util.vis_pipe(menu_input, menu_cmd, fullscreen)
 
   local choice = nil
   if status == 0 then
@@ -794,10 +804,119 @@ local function lspc_handle_completion_method_response(win, result, old_pos)
     completions = result.items
   end
 
+  local kind_names = {
+    [1] = 'Text', [2] = 'Method', [3] = 'Function',
+    [4] = 'Constructor', [5] = 'Field', [6] = 'Variable',
+    [7] = 'Class', [8] = 'Interface', [9] = 'Module',
+    [10] = 'Property', [11] = 'Unit', [12] = 'Value',
+    [13] = 'Enum', [14] = 'Keyword', [15] = 'Snippet',
+    [16] = 'Color', [17] = 'File', [18] = 'Reference',
+    [19] = 'Folder', [20] = 'EnumMember', [21] = 'Constant',
+    [22] = 'Struct', [23] = 'Event', [24] = 'Operator',
+    [25] = 'TypeParameter',
+  }
+
+  local kind_icons = {
+    [1] = '󰉿', [2] = '󰆧', [3] = '󰊕',
+    [4] = '', [5] = '󰜢', [6] = '󰀫',
+    [7] = '󰠱', [8] = '', [9] = '',
+    [10] = '󰜢', [11] = '󰑭', [12] = '󰎠',
+    [13] = '', [14] = '󰌋', [15] = '',
+    [16] = '󰏘', [17] = '󰈙', [18] = '󰈇',
+    [19] = '󰉋', [20] = '', [21] = '󰏿',
+    [22] = '󰙅', [23] = '', [24] = '󰆕',
+    [25] = '󰊄',
+  }
+
+  local kind_colors = {
+    [1]  = '\27[38;2;158;206;106m', -- green
+    [2]  = '\27[38;2;187;154;247m', -- purple
+    [3]  = '\27[38;2;122;162;247m', -- blue
+    [4]  = '\27[38;2;224;175;104m', -- yellow
+    [5]  = '\27[38;2;125;207;255m', -- cyan
+    [6]  = '\27[38;2;192;202;245m', -- foreground
+    [7]  = '\27[38;2;224;175;104m',
+    [8]  = '\27[38;2;224;175;104m',
+    [9]  = '\27[38;2;122;162;247m',
+    [10] = '\27[38;2;125;207;255m',
+    [11] = '\27[38;2;158;206;106m',
+    [12] = '\27[38;2;158;206;106m',
+    [13] = '\27[38;2;224;175;104m',
+    [14] = '\27[38;2;187;154;247m',
+    [15] = '\27[38;2;255;158;100m',
+    [16] = '\27[38;2;125;207;255m',
+    [17] = '\27[38;2;122;162;247m',
+    [18] = '\27[38;2;125;207;255m',
+    [19] = '\27[38;2;122;162;247m',
+    [20] = '\27[38;2;224;175;104m',
+    [21] = '\27[38;2;255;158;100m',
+    [22] = '\27[38;2;224;175;104m',
+    [23] = '\27[38;2;247;118;142m',
+    [24] = '\27[38;2;192;202;245m',
+    [25] = '\27[38;2;158;206;106m',
+  }
+
+  local function compact(value)
+    if type(value) ~= 'string' then
+      return ''
+    end
+    return value:gsub('[%s\r\n]+', ' '):gsub('^%s+', ''):gsub('%s+$', '')
+  end
+
   local choices = {}
+  local seen = {}
+
   for _, completion in ipairs(completions) do
-    table.insert(choices, completion.label)
-    choices[completion.label] = completion
+    local full_label = compact(completion.label)
+    local label = full_label:match('^[%w_~:%.%-]+') or full_label
+    local kind = kind_names[completion.kind] or 'Other'
+    local icon = kind_icons[completion.kind] or '󰘦'
+    local detail = compact(completion.detail)
+
+    if completion.labelDetails then
+      local extra = compact(completion.labelDetails.detail)
+      local description = compact(completion.labelDetails.description)
+
+      if extra ~= '' then
+        detail = detail ~= '' and (detail .. ' ' .. extra) or extra
+      end
+      if description ~= '' then
+        detail = detail ~= '' and (detail .. ' — ' .. description) or description
+      end
+    end
+
+    local documentation = completion.documentation
+    if type(documentation) == 'table' then
+      documentation = documentation.value or ''
+    end
+    if type(documentation) ~= 'string' then
+      documentation = ''
+    end
+    documentation = documentation:gsub('\\r\\n', '\\n')
+    documentation = documentation:gsub('\\r', '\\n')
+    documentation = documentation:gsub('[ \\t]+\\n', '\\n')
+    documentation = documentation:gsub('\\n[ \\t]+', '\\n')
+    documentation = documentation:gsub('\\n\\n+', '\\n\\n')
+    documentation = documentation:gsub('^%s+', ''):gsub('%s+$', '')
+
+    if full_label ~= label then
+      documentation = full_label ..
+        (documentation ~= '' and '\\n\\n' .. documentation or '')
+    end
+
+    local base = label
+    local duplicate = 2
+    while seen[label .. '\t' .. kind .. '\t' .. detail .. '\t' .. documentation] do
+      label = base .. ' (' .. duplicate .. ')'
+      duplicate = duplicate + 1
+    end
+
+    local entry = icon .. '\t' .. label .. ' ~' .. '\t' .. kind ..
+      '\t' .. detail .. '\t' .. documentation
+
+    seen[entry] = true
+    table.insert(choices, entry)
+    choices[entry] = completion
   end
 
   -- select a completion
@@ -807,6 +926,23 @@ local function lspc_handle_completion_method_response(win, result, old_pos)
   end
 
   local completion = choices[choice]
+
+  -- Fallback for fzf returning only the four displayed columns.
+  if not completion and type(choice) == 'string' then
+    choice = choice:gsub('\\r', '')
+    for _, entry in ipairs(choices) do
+      local visible = entry:match('^([^\\t]*\\t[^\\t]*\\t[^\\t]*\\t[^\\t]*)')
+      if visible == choice then
+        completion = choices[entry]
+        break
+      end
+    end
+  end
+
+  if not completion then
+    lspc:warn('could not match the selected completion')
+    return
+  end
 
   if completion.textEdit then
     vis_apply_textEdit(win, win.file, completion.textEdit)
