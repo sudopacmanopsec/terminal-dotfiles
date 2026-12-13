@@ -1,0 +1,10 @@
+# Installed packages
+elpa/
+
+# Temporary files
+auto-save-list/
+*~
+\#*\#
+
+# Machine-specific state
+tramp/
