@@ -138,4 +138,3 @@ vim.keymap.set({ "x", "o" }, "if", function()
 end, {
     desc = "Inside function",
 })
-
