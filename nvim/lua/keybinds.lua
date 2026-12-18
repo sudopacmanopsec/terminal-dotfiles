@@ -90,3 +90,9 @@ vim.keymap.set("n", "<leader>mm", "<cmd>make<CR>")
 
 -- SOURCE CURRENT FILE
 vim.keymap.set("n", "<leader><leader>", "<cmd>source %<CR>")
+
+-- DISABLE ARROW KEYS
+--for _, key in ipairs({ "<Up>", "<Down>", "<Left>", "<Right>" }) do
+--    vim.keymap.set({ "n", "i", "v" }, key, "<Nop>")
+--end
+
