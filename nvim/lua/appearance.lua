@@ -1,6 +1,82 @@
+-- THEME
+require("tokyonight").setup()
 
+vim.cmd.colorscheme("tokyonight")
+
+-- GENERAL HIGHLIGHTS
+vim.api.nvim_set_hl(0, "Directory", { bg = "NONE" })
+vim.api.nvim_set_hl(0, "SignColumn", { bg = "NONE" })
+vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
+vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE" })
+vim.api.nvim_set_hl(0, "LineNr", { bg = "NONE" })
+
+-- OIL
+-- OIL SIDEBAR
+require("oil").setup({
+    default_file_explorer = true,
+    columns = { "icon" },
+    view_options = {
+        show_hidden = true,
+    },
+})
+
+-- LUALINE
+require("lualine").setup({
+    options = {
+        theme = "tokyonight",
+        component_separators = {
+            left = "",
+            right = "",
+        },
+        section_separators = {
+            left = "",
+            right = "",
+        },
+    },
+    sections = {
+        lualine_a = { "mode" },
+        lualine_b = { "branch", "diff", "diagnostics" },
+        lualine_c = { "filename" },
+        lualine_x = { "encoding", "fileformat", "filetype" },
+        lualine_y = { "progress" },
+        lualine_z = { "location" },
+    },
+})
+
+-- Mini-Pick
+require("mini.pick").setup()
+
+-- INDENT BLANKLINE
+local hooks = require("ibl.hooks")
+
+hooks.register(hooks.type.HIGHLIGHT_SETUP, function()
+    vim.api.nvim_set_hl(0, "IblIndent", { fg = "#3d59a1" })
+    vim.api.nvim_set_hl(0, "IblScope", { fg = "#41a6b5" })
+end)
+
+require("ibl").setup({
+    indent = {
+        char = "│",
+        highlight = "IblIndent",
+    },
+    scope = {
+        char = "│",
+        highlight = "IblScope",
+        show_start = false,
+        show_end = false,
+    },
+})
+
+-- MINI PICK
+require("mini.pick").setup()
+
+-- HIGHLIGHT COLORS
+require("nvim-highlight-colors").setup({
+    render = "background",
+})
+
+-- NVIM CMP
 local cmp = require("cmp")
-local cmp_lsp = require("cmp_nvim_lsp")
 
 cmp.setup({
     snippet = {
@@ -48,13 +124,8 @@ cmp.setup({
         ["<C-e>"] = cmp.mapping.abort(),
         ["<C-Space>"] = cmp.mapping.complete(),
 
-        ["<C-n>"] = cmp.mapping.select_next_item({
-            behavior = cmp.SelectBehavior.Select,
-        }),
-
-        ["<C-p>"] = cmp.mapping.select_prev_item({
-            behavior = cmp.SelectBehavior.Select,
-        }),
+        ["<C-n>"] = cmp.mapping.select_next_item(),
+        ["<C-p>"] = cmp.mapping.select_prev_item(),
 
         ["<C-f>"] = cmp.mapping.scroll_docs(4),
         ["<C-u>"] = cmp.mapping.scroll_docs(-4),
@@ -81,34 +152,13 @@ cmp.setup({
     }),
 
     sources = cmp.config.sources({
-        {
-            name = "nvim_lsp",
-            priority = 1000,
-        },
-        {
-            name = "path",
-            priority = 750,
-        },
+        { name = "nvim_lsp", priority = 1000 },
+        { name = "path",     priority = 750 },
     }, {
         {
             name = "buffer",
             keyword_length = 3,
             priority = 250,
-            option = {
-                get_bufnrs = function()
-                    local bufnr = vim.api.nvim_get_current_buf()
-                    local size = vim.api.nvim_buf_get_offset(
-                        bufnr,
-                        vim.api.nvim_buf_line_count(bufnr)
-                    )
-
-                    if size > 1024 * 1024 then
-                        return {}
-                    end
-
-                    return { bufnr }
-                end,
-            },
         },
     }),
 
@@ -128,7 +178,7 @@ cmp.setup({
     },
 })
 
--- Command-line completion
+-- COMMAND-LINE COMPLETION
 cmp.setup.cmdline({ "/", "?" }, {
     mapping = cmp.mapping.preset.cmdline(),
     sources = {
@@ -144,4 +194,3 @@ cmp.setup.cmdline(":", {
         { name = "cmdline" },
     }),
 })
-

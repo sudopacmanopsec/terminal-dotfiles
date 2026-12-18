@@ -1,4 +1,14 @@
-require("config.options")
-require("config.keybinds")
-require("manage").setup()
+-- LEADERS
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
 
+-- OPTIONS
+require("options")
+
+-- PLUGINS
+require("plugins")
+
+-- CONFIGURATION
+require("appearance")
+require("keybinds")
+require("treesitter")
