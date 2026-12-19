@@ -29,8 +29,12 @@ end, { desc = "Find files from home" })
 
 --MINIFILES
 vim.keymap.set("n", "<leader>e", function()
-    require("mini.files").open(vim.api.nvim_buf_get_name(0), true)
-end, { desc = "File Explorer" })
+    local MiniFiles = require("mini.files")
+
+    if MiniFiles.close() == nil then
+        MiniFiles.open(vim.api.nvim_buf_get_name(0), true)
+    end
+end, { desc = "Toggle File Explorer" })
 
 -- LSP
 vim.keymap.set("n", "<leader>lf", vim.lsp.buf.format, {

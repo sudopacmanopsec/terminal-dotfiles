@@ -10,7 +10,6 @@ vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE" })
 vim.api.nvim_set_hl(0, "LineNr", { bg = "NONE" })
 
--- MINI-FILES
 require("mini.files").setup({
     options = {
         use_as_default_explorer = false,
@@ -21,6 +20,11 @@ require("mini.files").setup({
         width_focus = 30,
         width_nofocus = 20,
         width_preview = 40,
+    },
+
+    mappings = {
+        go_in = "l",
+        go_in_plus = "<CR>",
     },
 })
 
