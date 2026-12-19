@@ -51,6 +51,7 @@ require("lualine").setup({
     },
 })
 
+
 -- INDENT BLANKLINE
 local hooks = require("ibl.hooks")
 

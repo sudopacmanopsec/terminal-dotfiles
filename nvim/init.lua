@@ -16,3 +16,4 @@ require("lsp")
 -- CONFIGURATION
 require("keybinds")
 require("treesitter")
+require("dir").setup()

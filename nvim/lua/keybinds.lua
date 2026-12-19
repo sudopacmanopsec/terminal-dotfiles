@@ -36,6 +36,11 @@ vim.keymap.set("n", "<leader>e", function()
     end
 end, { desc = "Toggle File Explorer" })
 
+-- DIR
+vim.keymap.set("n", "<leader>l", function()
+    require("dir").open()
+end, { desc = "Open directory explorer" })
+
 -- LSP
 vim.keymap.set("n", "<leader>lf", vim.lsp.buf.format, {
     desc = "LSP Format",
