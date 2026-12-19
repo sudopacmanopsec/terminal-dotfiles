@@ -27,21 +27,15 @@ vim.keymap.set("n", "<leader>ff", function()
     })
 end, { desc = "Find files from home" })
 
--- OIL
+--MINIFILES
 vim.keymap.set("n", "<leader>e", function()
-    for _, win in ipairs(vim.api.nvim_list_wins()) do
-        local buf = vim.api.nvim_win_get_buf(win)
+    require("mini.files").open(vim.api.nvim_buf_get_name(0), true)
+end, { desc = "File Explorer" })
 
-        if vim.bo[buf].filetype == "oil" then
-            vim.api.nvim_win_close(win, true)
-            return
-        end
-    end
-
-    vim.cmd("rightbelow 30vnew")
-    require("oil").open()
-end, { desc = "Toggle file sidebar" })
-
+-- LSP
+vim.keymap.set("n", "<leader>lf", vim.lsp.buf.format, {
+    desc = "LSP Format",
+})
 
 -- MOVE SELECTED LINES
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
@@ -92,7 +86,6 @@ vim.keymap.set("n", "<leader>mm", "<cmd>make<CR>")
 vim.keymap.set("n", "<leader><leader>", "<cmd>source %<CR>")
 
 -- DISABLE ARROW KEYS
---for _, key in ipairs({ "<Up>", "<Down>", "<Left>", "<Right>" }) do
---    vim.keymap.set({ "n", "i", "v" }, key, "<Nop>")
---end
-
+for _, key in ipairs({ "<Up>", "<Down>", "<Left>", "<Right>" }) do
+    vim.keymap.set({ "n", "i", "v" }, key, "<Nop>")
+end

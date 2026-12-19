@@ -1,3 +1,4 @@
+-- REQUIRE(NAME), NAME = LUA/NAME
 -- LEADERS
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
@@ -7,8 +8,11 @@ require("options")
 
 -- PLUGINS
 require("plugins")
+require("plugin-config")
+
+-- LSP
+require("lsp")
 
 -- CONFIGURATION
-require("appearance")
 require("keybinds")
 require("treesitter")

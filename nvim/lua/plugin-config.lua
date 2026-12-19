@@ -10,13 +10,17 @@ vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE" })
 vim.api.nvim_set_hl(0, "LineNr", { bg = "NONE" })
 
--- OIL
--- OIL SIDEBAR
-require("oil").setup({
-    default_file_explorer = true,
-    columns = { "icon" },
-    view_options = {
-        show_hidden = true,
+-- MINI-FILES
+require("mini.files").setup({
+    options = {
+        use_as_default_explorer = false,
+    },
+
+    windows = {
+        preview = true,
+        width_focus = 30,
+        width_nofocus = 20,
+        width_preview = 40,
     },
 })
 
@@ -42,9 +46,6 @@ require("lualine").setup({
         lualine_z = { "location" },
     },
 })
-
--- Mini-Pick
-require("mini.pick").setup()
 
 -- INDENT BLANKLINE
 local hooks = require("ibl.hooks")
