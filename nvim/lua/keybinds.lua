@@ -1,40 +1,6 @@
--- EXPLORER
-vim.keymap.set("n", "<leader>cd", vim.cmd.Ex)
-
-vim.keymap.set("n", "<leader>o", function()
-    require("oil").open(nil, {
-        vertical = true,
-        split = "topleft",
-    })
-end, { desc = "Open Oil" })
-
--- BUFFERS
-vim.keymap.set("n", "<leader>b", "<cmd>Pick buffers<CR>")
-vim.keymap.set("n", "<Tab>", "<cmd>bnext<CR>")
-vim.keymap.set("n", "<S-Tab>", "<cmd>bprevious<CR>")
-vim.keymap.set("n", "<leader>x", "<cmd>bdelete<CR>")
-
--- MINIPICK
-vim.keymap.set("n", "<leader>fg", MiniPick.builtin.grep_live, { desc = "Live grep" })
-vim.keymap.set("n", "<leader>fb", MiniPick.builtin.buffers, { desc = "Find buffers" })
-vim.keymap.set("n", "<leader>fh", MiniPick.builtin.help, { desc = "Help tags" })
-vim.keymap.set("n", "<leader>fr", MiniPick.builtin.resume, { desc = "Resume picker" })
-vim.keymap.set("n", "<leader>ff", function()
-    MiniPick.builtin.files({
-        source = {
-            cwd = vim.fn.expand("~"),
-        },
-    })
-end, { desc = "Find files from home" })
-
---MINIFILES
-vim.keymap.set("n", "<leader>e", function()
-    local MiniFiles = require("mini.files")
-
-    if MiniFiles.close() == nil then
-        MiniFiles.open(vim.api.nvim_buf_get_name(0), true)
-    end
-end, { desc = "Toggle File Explorer" })
+-- locals
+local MiniPick = require("mini.pick")
+local MiniVisits = require("mini.visits")
 
 -- DIR
 vim.keymap.set("n", "<leader>l", function()
@@ -44,11 +10,6 @@ end, { desc = "Open directory explorer" })
 -- LSP
 vim.keymap.set("n", "<leader>lf", vim.lsp.buf.format, {
     desc = "LSP Format",
-})
-
--- THEME PICKER
-vim.keymap.set("n", "<leader>ct", "<cmd>ThemeHub<CR>", {
-    desc = "Choose colorscheme",
 })
 
 -- MOVE SELECTED LINES

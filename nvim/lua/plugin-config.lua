@@ -75,6 +75,32 @@ require("ibl").setup({
 -- MINI PICK
 require("mini.pick").setup()
 
+-- MINI VISITS (HARPOON-LIKE FILE MARKS)
+require("mini.visits").setup()
+
+-- MINI MISC
+-- MINI MOVE
+require("mini.move").setup({
+    mappings = {
+        left = "<M-h>",
+        right = "<M-l>",
+        down = "<M-j>",
+        up = "<M-k>",
+
+        line_left = "<M-h>",
+        line_right = "<M-l>",
+        line_down = "<M-j>",
+        line_up = "<M-k>",
+    },
+
+    options = {
+        reindent_linewise = true,
+    },
+})
+
+-- MINI TRAILSPACE
+require("mini.trailspace").setup()
+
 -- HIGHLIGHT COLORS
 require("nvim-highlight-colors").setup({
     render = "background",
