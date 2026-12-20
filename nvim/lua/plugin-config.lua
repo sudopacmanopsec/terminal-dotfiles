@@ -1,7 +1,6 @@
 -- THEME
-require("tokyonight").setup()
 
-vim.cmd.colorscheme("tokyonight")
+vim.cmd.colorscheme("lume")
 
 -- GENERAL HIGHLIGHTS
 vim.api.nvim_set_hl(0, "Directory", { bg = "NONE" })
@@ -31,7 +30,7 @@ require("mini.files").setup({
 -- LUALINE
 require("lualine").setup({
     options = {
-        theme = "tokyonight",
+        theme = "auto",
         component_separators = {
             left = "",
             right = "",

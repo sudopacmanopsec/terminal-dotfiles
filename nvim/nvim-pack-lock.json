@@ -20,6 +20,10 @@
       "rev": "c642487086dbd9a93160e1679a1327be111cbc25",
       "src": "https://github.com/hrsh7th/cmp-path"
     },
+    "guts.nvim": {
+      "rev": "e033ab8d594159d79c099764f8e7c63a733aa471",
+      "src": "https://github.com/vossenwout/guts.nvim"
+    },
     "indent-blankline.nvim": {
       "rev": "241f445e6b6e71880a5c535d450e36d9e85c9f61",
       "src": "https://github.com/lukas-reineke/indent-blankline.nvim"
@@ -28,6 +32,10 @@
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
       "src": "https://github.com/nvim-lualine/lualine.nvim"
     },
+    "lume": {
+      "rev": "198ac72c94d3395058bf4f63a92e157320bcd9c6",
+      "src": "https://github.com/danfry1/lume"
+    },
     "mini.files": {
       "rev": "bf671396edd8b462c98044376582bb3a2ce79a80",
       "src": "https://github.com/nvim-mini/mini.files"
@@ -35,6 +43,10 @@
     "mini.pick": {
       "rev": "da1e0a2ffc88e25a69261624668f11b48268146b",
       "src": "https://github.com/nvim-mini/mini.pick"
+    },
+    "nightfly": {
+      "rev": "8bcfc076820279514f82b72f7b4afe890904925d",
+      "src": "https://github.com/bluz71/vim-nightfly-colors"
     },
     "nvim-cmp": {
       "rev": "fe29aba4117227a6df637bc41e4b4fb4e98864a0",
@@ -63,6 +75,10 @@
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
+    },
+    "theme-hub.nvim": {
+      "rev": "0553b321257b1bfdd409d3644d7af2399127ee3e",
+      "src": "https://github.com/Erl-koenig/theme-hub.nvim"
     },
     "tokyonight.nvim": {
       "rev": "590951094a8f0b422b17c45788500fd719de86aa",

@@ -46,6 +46,11 @@ vim.keymap.set("n", "<leader>lf", vim.lsp.buf.format, {
     desc = "LSP Format",
 })
 
+-- THEME PICKER
+vim.keymap.set("n", "<leader>ct", "<cmd>ThemeHub<CR>", {
+    desc = "Choose colorscheme",
+})
+
 -- MOVE SELECTED LINES
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")

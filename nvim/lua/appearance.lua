@@ -1,29 +1,37 @@
 -- THEME
-require("tokyonight").setup()
+-- THEME
+require("lume").setup({
+    transparent = false,
+    italics = true,
 
-vim.cmd.colorscheme("tokyonight")
+    custom_highlights = function(colors)
+        return {
+            Normal = {
+                bg = colors.backgrounds.surface0,
+            },
+            NormalNC = {
+                bg = colors.backgrounds.surface0,
+            },
+            NormalFloat = {
+                bg = colors.backgrounds.surface1,
+            },
+        }
+    end,
+})
+
+vim.cmd.colorscheme("lume")
 
 -- GENERAL HIGHLIGHTS
 vim.api.nvim_set_hl(0, "Directory", { bg = "NONE" })
 vim.api.nvim_set_hl(0, "SignColumn", { bg = "NONE" })
 vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
+vim.api.nvim_set_hl(0, "NormalNC", { bg = "NONE" })
 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE" })
-vim.api.nvim_set_hl(0, "LineNr", { bg = "NONE" })
-
--- OIL
--- OIL SIDEBAR
-require("oil").setup({
-    default_file_explorer = true,
-    columns = { "icon" },
-    view_options = {
-        show_hidden = true,
-    },
-})
 
 -- LUALINE
 require("lualine").setup({
     options = {
-        theme = "tokyonight",
+        theme = "auto",
         component_separators = {
             left = "",
             right = "",
@@ -42,9 +50,6 @@ require("lualine").setup({
         lualine_z = { "location" },
     },
 })
-
--- Mini-Pick
-require("mini.pick").setup()
 
 -- INDENT BLANKLINE
 local hooks = require("ibl.hooks")

@@ -1,6 +1,6 @@
 vim.pack.add({
     -- theme
-    { src = "https://github.com/folke/tokyonight.nvim" },
+    { src = "https://github.com/danfry1/lume" },
     -- file stuff
     { src = "https://github.com/nvim-mini/mini.files" },
     { src = "https://github.com/nvim-mini/mini.pick" },

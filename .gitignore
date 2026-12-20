@@ -1,0 +1,11 @@
+
+# Backup files
+*.bak
+*.bak-*
+*.backup
+*.backup-*
+*~
+*.swp
+*.swo
+*.orig
+*.old
